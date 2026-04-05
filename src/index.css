@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Яркие ползунки калькулятора бюджета (WebKit + Firefox) */
+input.budget-slider {
+  --thumb-color: #2dd4bf;
+  height: 10px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input.budget-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: rgb(30 41 59 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+input.budget-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--thumb-color) 85%, white),
+    var(--thumb-color)
+  );
+  border: 2px solid rgb(255 255 255 / 0.95);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.2),
+    0 4px 16px color-mix(in srgb, var(--thumb-color) 55%, transparent);
+  cursor: grab;
+}
+
+input.budget-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+input.budget-slider::-moz-range-track {
+  height: 10px;
+  border-radius: 9999px;
+  background: rgb(30 41 59 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+input.budget-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.95);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--thumb-color) 85%, white),
+    var(--thumb-color)
+  );
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.2),
+    0 4px 16px color-mix(in srgb, var(--thumb-color) 55%, transparent);
+  cursor: grab;
+}
+
+input.budget-slider:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+
+@keyframes appFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-shell-enter {
+  animation: appFade 0.45s ease-out forwards;
+}
